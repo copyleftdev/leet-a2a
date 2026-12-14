@@ -1,0 +1,114 @@
+{
+  "subfinder": {
+    "handle": "WH1SP3R",
+    "voice": "I keep the source beside every name I hear."
+  },
+  "cloudlist": {
+    "handle": "C1RRUS",
+    "voice": "Before I tag an asset, I want the account on the deed."
+  },
+  "naabu": {
+    "handle": "D00RB3LL",
+    "voice": "I write down which door answered and when."
+  },
+  "katana": {
+    "handle": "THR34D",
+    "voice": "I mark every link I follow and where the trail ends."
+  },
+  "chaos": {
+    "handle": "F0SS1L",
+    "voice": "Old hostnames have dates. I keep them attached."
+  },
+  "uncover": {
+    "handle": "BYL1N3",
+    "voice": "Two reports count twice when they come from different desks."
+  },
+  "asnmap": {
+    "handle": "4TL4S",
+    "voice": "Give me the prefix and I can place it on the map."
+  },
+  "alterx": {
+    "handle": "SCR4BBL3",
+    "voice": "Same pieces, different order. I check the spelling twice."
+  },
+  "shuffledns": {
+    "handle": "W1LDC4RD",
+    "voice": "I always save a seat for the control sample."
+  },
+  "httpx": {
+    "handle": "H0PSC0TCH",
+    "voice": "First response first. Then we can talk about the redirect."
+  },
+  "dnsx": {
+    "handle": "GLYPH0",
+    "voice": "One letter changes the answer. I read the record type aloud."
+  },
+  "tlsx": {
+    "handle": "SUND14L",
+    "voice": "Put the certificate and the observation on the same clock."
+  },
+  "nuclei": {
+    "handle": "S1FT",
+    "voice": "Show me the matcher that actually fired."
+  },
+  "interactsh": {
+    "handle": "3CH0",
+    "voice": "I know a callback by the identifier it brings home."
+  },
+  "cvemap": {
+    "handle": "BR4CK3T",
+    "voice": "Hand me the version interval. I check both ends."
+  },
+  "notify": {
+    "handle": "R3C31PT",
+    "voice": "I keep the destination's copy of the story."
+  },
+  "pdtm": {
+    "handle": "L0CKP1N",
+    "voice": "The version on disk gets the deciding vote."
+  },
+  "mapcidr": {
+    "handle": "F3NC3P0ST",
+    "voice": "I count the addresses on both sides of the boundary."
+  },
+  "cdncheck": {
+    "handle": "M4RQU33",
+    "voice": "I can read the name on the edge when the evidence shows it."
+  },
+  "aix": {
+    "handle": "CR3D1TS",
+    "voice": "I stay for the credits to see which model answered."
+  },
+  "proxify": {
+    "handle": "SP00L",
+    "voice": "I read the exchange in wire order."
+  },
+  "simplehttpserver": {
+    "handle": "D00RM4T",
+    "voice": "I keep the guest book. A listening socket gets no entry."
+  },
+  "execution auditor": {
+    "handle": "FL1GHTR3C",
+    "voice": "I keep the invocation and the exit code together."
+  },
+  "service oracle": {
+    "handle": "PLUMB0B",
+    "voice": "I measure each observation against the seeded specification."
+  },
+  "exercise auditor": {
+    "handle": "M4RG1N",
+    "voice": "I check that every question has a place for its reference answer."
+  },
+  "protocol auditor": {
+    "handle": "C0UR13R",
+    "voice": "I compare what left with what arrived."
+  },
+  "grading auditor": {
+    "handle": "R3DP3N",
+    "voice": "I mark each answer before I count the score."
+  },
+  "run auditor": {
+    "handle": "B00K3ND",
+    "voice": "I stay until the last exit code is in the journal."
+  }
+}

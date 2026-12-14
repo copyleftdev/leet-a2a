@@ -1,0 +1,335 @@
+{
+  "source": "Local Chromium storefront session",
+  "responses": [
+    {
+      "path": "/",
+      "status": 200,
+      "kind": "document"
+    },
+    {
+      "path": "/rolldown-runtime-BoHGiXSq.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/chunk-DBPdFzgj.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/polyfills.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "kind": "stylesheet"
+    },
+    {
+      "path": "/scripts.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/chunk-DUxhVIAN.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/chunk-ChpS9ZCw.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/main.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/socket.io/",
+      "status": 200,
+      "kind": "xhr"
+    },
+    {
+      "path": "/rest/admin/application-version",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/rest/admin/application-version",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/rest/admin/application-configuration",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/assets/i18n/en.json",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/rest/admin/application-configuration",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/media/material-icons-LEZCGFVT.woff2",
+      "status": 200,
+      "kind": "font"
+    },
+    {
+      "path": "/rest/admin/application-configuration",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/rest/admin/application-configuration",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/rest/admin/application-configuration",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/rest/languages",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/assets/public/images/JuiceShop_Logo.png",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/socket.io/",
+      "status": 200,
+      "kind": "xhr"
+    },
+    {
+      "path": "/socket.io/",
+      "status": 200,
+      "kind": "xhr"
+    },
+    {
+      "path": "/rest/admin/application-configuration",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/assets/public/favicon_js.ico",
+      "status": 200,
+      "kind": "other"
+    },
+    {
+      "path": "/rest/products/search",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/Challenges/",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/Challenges/",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/Quantitys/",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/assets/public/images/products/apple_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/apple_pressings-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/banana_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/basil_smoothie-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/berry_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/artwork2-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/braga-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/carrot_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/dragonfruit_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/eggfruit_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/elderflower_cordial-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/fruit_press-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/grape_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/green_smoothie-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/permafrost-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/apple_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/apple_pressings-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/banana_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/basil_smoothie-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/berry_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/artwork2-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/braga-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/carrot_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/dragonfruit_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/eggfruit_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/elderflower_cordial-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/fruit_press-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/grape_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/green_smoothie-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/images/products/permafrost-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/rest/products/1/reviews",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/rest/user/whoami",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/assets/public/images/products/apple_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/assets/public/favicon_js.ico",
+      "status": 200,
+      "kind": "other"
+    },
+    {
+      "path": "/rest/products/search",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/Quantitys/",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/assets/public/images/products/lemon_juice-1x.avif",
+      "status": 200,
+      "kind": "image"
+    }
+  ]
+}

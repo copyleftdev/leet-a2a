@@ -1,0 +1,266 @@
+{
+  "aix": {
+    "archive": "aix",
+    "command": "aix",
+    "commit": "8ef9d17bff962d368fcab38689eaf3ea1b9765b1",
+    "package": "cmd/aix",
+    "repo": "aix",
+    "sha256": {
+      "amd64": "7b16825fcd183e5a7b99dcb8fc353d8a0baa96aaa806df1061da0a1935d4dee3",
+      "arm64": "5cccb85941be3117454ca9ab8a80a22f7167cd2ab07f3600a2bbca2daad9ad2d"
+    },
+    "version": "0.0.5"
+  },
+  "alterx": {
+    "archive": "alterx",
+    "command": "alterx",
+    "commit": "360f604706a0bf5b03fde01e6eb437b391f81cd6",
+    "package": "cmd/alterx",
+    "repo": "alterx",
+    "sha256": {
+      "amd64": "ffae5b25138cb27b58900b9b5849e02d0390385fce404252d32e469f2a0e97ac",
+      "arm64": "14dfdaebfee0ecce559afacf62e9e15e9f8aa7dd8a2a659d9e0b3bc2dbb4419f"
+    },
+    "version": "0.1.0"
+  },
+  "asnmap": {
+    "archive": "asnmap",
+    "command": "asnmap",
+    "commit": "ab84a74623dc9d7822cbd2621e30f860567e11a6",
+    "package": "cmd/asnmap",
+    "repo": "asnmap",
+    "sha256": {
+      "amd64": "38c732ceb6832c00475111a7972e67ba8e5012b9ea4f776108fe38198289d667",
+      "arm64": "ef46f6d4c98e663bed8043211e0057b3ba98d281161395349dcb030acb69f501"
+    },
+    "version": "1.2.0"
+  },
+  "cdncheck": {
+    "archive": "cdncheck",
+    "command": "cdncheck",
+    "commit": "9bc5ee0216170bb397dce0501b2a6e40d5fe5467",
+    "package": "cmd/cdncheck",
+    "repo": "cdncheck",
+    "sha256": {
+      "amd64": "88ea978937c2e8e8c658053c46800010a29a7747f4b6b9335355de62f41f4977",
+      "arm64": "0160e28ddd88ae631485fbb4790fbbc081dda4db9df416528d93d5378814960d"
+    },
+    "version": "1.4.0"
+  },
+  "chaos": {
+    "archive": "chaos-client",
+    "command": "chaos",
+    "commit": "17a19d75e790394de3b8efbafcb8157f455a5a0b",
+    "package": "cmd/chaos",
+    "repo": "chaos-client",
+    "sha256": {
+      "amd64": "0688348871717fbd4f30f19c3a6d5c20b458a0bc8d57e47d231f6477f27505e2",
+      "arm64": "cb5abe1e6fd4d6aab3abb2a21aa0193726af1413dd7a0783838be0c3135775f2"
+    },
+    "version": "0.5.2"
+  },
+  "cloudlist": {
+    "archive": "cloudlist",
+    "command": "cloudlist",
+    "commit": "88f811e9ea2a6e3a2d64a3c77a61e78433bde0cf",
+    "package": "cmd/cloudlist",
+    "repo": "cloudlist",
+    "sha256": {
+      "amd64": "5bd58f5c3df8f730ea57219627e4970378dde2ca067185278812a4c75b958578",
+      "arm64": "52b0b776023dae4079d1ae2633a724f2949f35f39137800a00c5bc9d45430870"
+    },
+    "version": "1.5.1"
+  },
+  "cvemap": {
+    "archive": "vulnx",
+    "command": "vulnx",
+    "commit": "db2690a14bcf468280aae27609fab920168ad47b",
+    "package": "cmd/vulnx",
+    "repo": "vulnx",
+    "sha256": {
+      "amd64": "91a49099d69d18362b6ee3be66776af33a827bad8cbe49e19076fc4536d815b8",
+      "arm64": "1d50eda75f965c0b9af08f30a7d2509b39d3368e3fbf602ba610e3b789aee87c"
+    },
+    "version": "2.1.0"
+  },
+  "dnsx": {
+    "archive": "dnsx",
+    "command": "dnsx",
+    "commit": "01e315f216db7d36198ec326fac13dd7846b1bec",
+    "package": "cmd/dnsx",
+    "repo": "dnsx",
+    "sha256": {
+      "amd64": "438b964653056dd51dcfe614b1a16f8bced3cc48a1d27bc07cc6fdf2ef2a9533",
+      "arm64": "dd657dd1ccee5e137eca2dbad0e97dbd067555f744adb97efcda774f1b2fbde1"
+    },
+    "version": "1.3.1"
+  },
+  "httpx": {
+    "archive": "httpx",
+    "command": "httpx",
+    "commit": "f66e469116d8de3416dcdfa7b8f4083e7e7dc246",
+    "package": "cmd/httpx",
+    "repo": "httpx",
+    "sha256": {
+      "amd64": "54c6c91d61d3b82ba79f93633df04bb547f0c954d9d9b0fb8bcedf158f85ff2f",
+      "arm64": "40fe2896f0357d281c3edd7a8f2e70ce54972e5082a7a9ea3e59134ca7e15d89"
+    },
+    "version": "1.9.0"
+  },
+  "interactsh": {
+    "archive": "interactsh-client",
+    "command": "interactsh-client",
+    "commit": "a5b78b2f1d990cd18c85cc422f0e651cf204c464",
+    "package": "cmd/interactsh-client",
+    "repo": "interactsh",
+    "sha256": {
+      "amd64": "1b7e2f1c2f61b36b8d3ce9857f0f338ad7dba47c32274465c77e868bcbc5eeeb",
+      "arm64": "53cb19b97fa39ffe152903f61ca0359a2a98b413e9d1d78250d604f0f4308579"
+    },
+    "version": "1.4.1"
+  },
+  "katana": {
+    "archive": "katana",
+    "command": "katana",
+    "commit": "886ef331c50a312f4494e4835aa5acf3614986c4",
+    "package": "cmd/katana",
+    "repo": "katana",
+    "sha256": {
+      "amd64": "143281b738bfc745469447930529c085ac84122cf5c94ed25ed54542f1a8f59f",
+      "arm64": "363fcda8823f246bab8a3ede695dd4432c22dfd2a5a958ce653e28e32e2e13db"
+    },
+    "version": "1.9.0"
+  },
+  "mapcidr": {
+    "archive": "mapcidr",
+    "command": "mapcidr",
+    "commit": "3119d589a4868a79308604d3e42d05c47c9fd77b",
+    "package": "cmd/mapcidr",
+    "repo": "mapcidr",
+    "sha256": {
+      "amd64": "d31b95e6bf303d4e44104819523119487be2a4973d6bdc52c3f18f26518e72c4",
+      "arm64": "88e4468f8bdaacbeeb7d43d1b5dffba9127f63763ba55c6280df990a010b88a7"
+    },
+    "version": "1.1.97"
+  },
+  "naabu": {
+    "archive": "naabu",
+    "command": "naabu",
+    "commit": "aab9daa290b5ffe992206c8ad0c9b99ffa5487bf",
+    "package": "cmd/naabu",
+    "repo": "naabu",
+    "sha256": {
+      "amd64": "6b93fd5d512fc571398cc1c3aae47afcd8573741a4cb9245ff6b30e88700b2e7",
+      "arm64": "855d3d383183ff9d8549f889cfb4c0530882942973d1dfa7a19d34c0345901dc"
+    },
+    "version": "2.8.0"
+  },
+  "notify": {
+    "archive": "notify",
+    "command": "notify",
+    "commit": "36f061cc67e47f40d0439309460f1e03ece9159c",
+    "package": "cmd/notify",
+    "repo": "notify",
+    "sha256": {
+      "amd64": "063c65e3cc1df26e19278c01e5b9ff8c9e3beec4b23b256b389d7c9314fa9f1f",
+      "arm64": "40cdfd87077802a839842e921487d9b120d51f24a46a8b29cf54ce5bdad0eb2f"
+    },
+    "version": "1.0.7"
+  },
+  "nuclei": {
+    "archive": "nuclei",
+    "command": "nuclei",
+    "commit": "a8c88feb4a1c8e961b7902534ce3af97e9d524a4",
+    "package": "cmd/nuclei",
+    "repo": "nuclei",
+    "sha256": {
+      "amd64": "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6",
+      "arm64": "8044e3d9768ba0a744b2872c1a87e813006f013da97ca9f50f7661a4203bec07"
+    },
+    "version": "3.11.1"
+  },
+  "pdtm": {
+    "archive": "pdtm",
+    "command": "pdtm",
+    "commit": "052e10d4b6cf171e27e7196f1fe13ca404baeb17",
+    "package": "cmd/pdtm",
+    "repo": "pdtm",
+    "sha256": {
+      "amd64": "3daa3fddc0cb1b6938d12d917c60150faee2b69b62ac27aa598d8c9267a537c7",
+      "arm64": "47d46a383c8ee68aee754fbfc82d074331105864f94431281aac5a418e6de1dd"
+    },
+    "version": "0.1.5"
+  },
+  "proxify": {
+    "archive": "proxify",
+    "command": "proxify",
+    "commit": "f16010973e183c74b8725e033af5a5d21f030817",
+    "package": "cmd/proxify",
+    "repo": "proxify",
+    "sha256": {
+      "amd64": "242eb958d95b05ca2cf9e2b874ddbee8f143ac13eac4aba3637b2f5736f9c1be",
+      "arm64": "374d71918dc3e9088bbad5e7f5aa5c643b4f87fbb57a43cdb5e3446f2392a14f"
+    },
+    "version": "0.0.16"
+  },
+  "shuffledns": {
+    "archive": "shuffledns",
+    "command": "shuffledns",
+    "commit": "ed88f419c6a0e317d239e01191b5152c6e6729f9",
+    "package": "cmd/shuffledns",
+    "repo": "shuffledns",
+    "sha256": {
+      "amd64": "8b155baa4482ba0df07cfe40f726ac1393f85777416b420bc83fea3a845a6e63",
+      "arm64": "8932012a72d2e7476d62b1219130828947391235ad8ddeba855127901abde9bc"
+    },
+    "version": "1.2.1"
+  },
+  "simplehttpserver": {
+    "archive": "simplehttpserver",
+    "command": "simplehttpserver",
+    "commit": "070e8a6ce2742ddc1242ba38c500569f7623c290",
+    "package": "cmd/simplehttpserver",
+    "repo": "simplehttpserver",
+    "sha256": {
+      "amd64": "6f94cfd976a73cd8a410f33c119954a661da930226a47c21c83f3c358362f994",
+      "arm64": "1905f196dcedbfd69fd1ab726eb21893193aaba6e6a1a3cc7ac574383308c55a"
+    },
+    "version": "0.0.6"
+  },
+  "subfinder": {
+    "archive": "subfinder",
+    "command": "subfinder",
+    "commit": "c97f25802892093060f0fc424bfc3f39e273693a",
+    "package": "cmd/subfinder",
+    "repo": "subfinder",
+    "sha256": {
+      "amd64": "a39c3e5c7a26ef3c430915c4d6cbf7716a00f26769a75e9405aba796142eba37",
+      "arm64": "24913d49dddc1d3a5e99a4a7580da5be980959b9415b96f52c4f7f4124392190"
+    },
+    "version": "2.17.0"
+  },
+  "tlsx": {
+    "archive": "tlsx",
+    "command": "tlsx",
+    "commit": "c68801a334c2bddb0f0a043571ae17d070dfc503",
+    "package": "cmd/tlsx",
+    "repo": "tlsx",
+    "sha256": {
+      "amd64": "6c4a0dff8473e954d3aa9b6c0cc9c68047cc7e2fb607fa94359f4ec55ef3f98c",
+      "arm64": "8776c2f5df56dfca56013aea955585a868e6e6553b44c63e7f65c94527c54491"
+    },
+    "version": "1.2.2"
+  },
+  "uncover": {
+    "archive": "uncover",
+    "command": "uncover",
+    "commit": "3f7b74af20b24a7d5477d1dc77f6ba881219b0de",
+    "package": "cmd/uncover",
+    "repo": "uncover",
+    "sha256": {
+      "amd64": "72cfa1ceaf72ce499a0ed520b738178a99d369321dbc8e10f01e1dd6e1119322",
+      "arm64": "c7b1341708ae877189cf58ca3039b0973e520285e3cd2c314961500163e076bf"
+    },
+    "version": "1.2.1"
+  }
+}

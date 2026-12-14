@@ -1,0 +1,90 @@
+{
+  "domain": "leet-index.com",
+  "method": "passive",
+  "tool": "subfinder",
+  "version": "v2.17.0",
+  "started_at": "2026-12-14T00:26:07Z",
+  "exit_code": 0,
+  "arguments": [
+    "-d",
+    "leet-index.com",
+    "-duc",
+    "-json",
+    "-cs",
+    "-stats",
+    "-nc",
+    "-timeout",
+    "12",
+    "-max-time",
+    "1"
+  ],
+  "records": [
+    {
+      "host": "hashflux.leet-index.com",
+      "input": "leet-index.com",
+      "sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "host": "zuub.leet-index.com",
+      "input": "leet-index.com",
+      "sources": [
+        "crtname",
+        "crtsh"
+      ]
+    },
+    {
+      "host": "api.leet-index.com",
+      "input": "leet-index.com",
+      "sources": [
+        "crtname",
+        "crtsh"
+      ]
+    },
+    {
+      "host": "collect.waypoint.leet-index.com",
+      "input": "leet-index.com",
+      "sources": [
+        "crtname",
+        "scanmalware",
+        "hackertarget",
+        "crtsh"
+      ]
+    },
+    {
+      "host": "replay.waypoint.leet-index.com",
+      "input": "leet-index.com",
+      "sources": [
+        "crtname",
+        "scanmalware",
+        "hackertarget"
+      ]
+    },
+    {
+      "host": "deadorbit.leet-index.com",
+      "input": "leet-index.com",
+      "sources": [
+        "scanmalware",
+        "crtname"
+      ]
+    },
+    {
+      "host": "desk.leet-index.com",
+      "input": "leet-index.com",
+      "sources": [
+        "crtname",
+        "scanmalware",
+        "hackertarget"
+      ]
+    },
+    {
+      "host": "echelon.leet-index.com",
+      "input": "leet-index.com",
+      "sources": [
+        "crtsh"
+      ]
+    }
+  ],
+  "tool_summary": "[INF] Found 8 subdomains for leet-index.com in 51 seconds 546 milliseconds\n[INF] Printing source statistics for leet-index.com\n\n Source               Duration      Results   Requests     Errors\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n anubis               138ms               0          1          0\n builtwith            0s                  0          0          0\n crtname              267ms               6          1          0\n crtsh                51.544s             2          0          0\n digitorus            78ms                0          1          1\n driftnet             76ms                0          4          4\n hackertarget         619ms               0          1          0\n leakix               608ms               0          1          1\n reconeer             12.006s             0          1          1\n scanmalware          765ms               0          3          0\n shodanct             12.006s             0          1          1\n subdomaincenter      85ms                0          1          1\n submd                12.006s             0          1          1\n virustotal           0s                  0          0          0\n\n\n The following sources were included but skipped...\n\n alienvault\n bevigil\n bufferover\n c99\n censys\n certspotter\n chaos\n chinaz\n digitalyama\n dnsdumpster\n dnsrepo\n domainsproject\n fofa\n fullhunt\n intelx\n onyphe\n profundis\n quake\n redhuntlabs\n robtex\n rsecloud\n securitytrails\n shodan\n urlscan\n whoisxmlapi\n windvane"
+}

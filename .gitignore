@@ -1,0 +1,17 @@
+.gym-audit/
+.gym-memory/
+__pycache__/
+
+reports/genesis-*/
+
+.gym-tools/
+.smesh-mcp/
+target/
+.env
+.env.*
+*.pem
+*.key
+*.sqlite*
+reports/*
+!reports/juice-shop-42/
+!reports/seed-42/

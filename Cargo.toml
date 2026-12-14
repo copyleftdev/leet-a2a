@@ -1,0 +1,8 @@
+[package]
+name = "leet-a2a"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+hoa = { git = "https://github.com/copyleftdev/hoa-rs", rev = "a06af054600d50c74f7e5e77cba98ce627913c7b", features = ["interop"] }
+serde_json = "1"

@@ -1,0 +1,266 @@
+#!/bin/bash
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+usage() {
+    cat <<'HELP'
+L33T MESH
+  bash gym genesis                  Run your first private exercise and build its report
+  ./gym doctor                      Check Docker access and build support
+  ./gym team                        List specialists and auditors
+  ./gym tools status                Inspect the shared binary repository
+  ./gym tools download all          Fetch all 22 pinned tool commands
+  ./gym tools build httpx           Build one command from pinned source
+  ./gym 42                          Replay a seeded fixture
+  ./gym specialist SP00L replay 42   Run one specialist
+  ./gym services 42                 Start the local services and exercise four tools
+  ./gym juice-shop 42                Exercise a private OWASP Juice Shop storefront
+  ./gym memory lessons              Inspect reviewed lessons
+  ./gym report --seed 42 --out reports/seed-42
+
+Docker provisions the required image on first use. Subsequent runs reuse it.
+HELP
+}
+case "${1:-}" in -h|--help|help) usage; exit 0 ;; esac
+setup_help() {
+    case "$(uname -s)" in
+        Darwin) echo 'Install and open Docker Desktop for Mac: https://docs.docker.com/desktop/setup/install/mac-install/' ;;
+        Linux)
+            if [[ -n "${WSL_DISTRO_NAME:-}" || "$(uname -r)" == *[Mm]icrosoft* ]]; then
+                echo 'Start Docker Desktop on Windows and enable WSL integration for this distribution: https://docs.docker.com/desktop/features/wsl/'
+            else
+                echo 'Install and start Docker for your Linux distribution: https://docs.docker.com/engine/install/'
+            fi ;;
+        *) echo 'On Windows, open this folder in WSL 2 and use Docker Desktop with Linux containers.' ;;
+    esac
+    echo "See the Start from zero section of $root/README.md. Then retry: bash gym genesis"
+}
+if ! command -v docker >/dev/null 2>&1; then
+    echo 'Docker CLI missing.' >&2
+    setup_help >&2
+    exit 2
+fi
+if ! docker info >/dev/null 2>&1; then
+    echo 'Docker is installed, but this shell cannot reach its engine. Run docker info to see the connection or permission error.' >&2
+    setup_help >&2
+    exit 2
+fi
+case "${1:-}" in
+    doctor|genesis)
+        platform=$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')
+        case "$platform" in
+            linux/amd64|linux/arm64) ;;
+            windows/*) echo 'Switch Docker Desktop to Linux containers and retry.' >&2; exit 2 ;;
+            *) echo "The first exercise ships for linux/amd64 and linux/arm64. Docker reports $platform." >&2; exit 2 ;;
+        esac
+        if ! docker buildx version >/dev/null 2>&1; then
+            echo 'Install the Docker Buildx plugin for your Docker installation, then retry: https://docs.docker.com/build/install-buildx/' >&2
+            exit 2
+        fi
+        echo "Docker is ready ($platform, Buildx available)." >&2
+        if [[ $1 == doctor ]]; then exit 0; fi
+        if [[ $# != 1 ]]; then echo 'Usage: bash gym genesis' >&2; exit 2; fi
+        audit_base=${GYM_AUDIT_DIR:-"$root/.gym-audit"}
+        mkdir -p "$audit_base"
+        run_dir=$(mktemp -d "$audit_base/genesis-XXXXXXXX")
+        destination="$root/reports/$(basename "$run_dir")"
+        echo 'Running the private Juice Shop storefront exercise with seed 42…' >&2
+        GYM_AUDIT_DIR="$run_dir" bash "$root/gym" juice-shop 42
+        journals=("$run_dir"/run-*.jsonl)
+        echo 'Building the evidence report…' >&2
+        bash "$root/gym" report "${journals[0]}" --out "$destination" >/dev/null
+        printf 'First run complete. Open this file in your browser:\n%s/index.html\n' "$destination"
+        exit 0 ;;
+esac
+
+# Local content tags avoid registry access on warm runs and invalidate on source edits.
+image_for() (
+    cd "$root"
+    target=$1
+    set -- Dockerfile Dockerfile.dockerignore mesh.json scripts/*.py
+    case "$target" in fixture|services) set -- "$@" Cargo.toml Cargo.lock src/*.rs ;; esac
+    case "$target" in services) set -- "$@" services/suite.py ;; toolrepo|toolbuild) set -- "$@" provisioning/* ;; esac
+    if command -v sha256sum >/dev/null 2>&1; then
+        key=$(sha256sum "$@" | sha256sum | cut -c1-20)
+    else
+        key=$(shasum -a 256 "$@" | shasum -a 256 | cut -c1-20)
+    fi
+    tag="leet-mesh:$target-$key"
+    if ! docker image inspect "$tag" >/dev/null 2>&1; then
+        echo "Provisioning L33T MESH $target image (first use or changed inputs)..." >&2
+        docker build --target "$target" -t "$tag" . >&2 || exit 2
+    fi
+    echo "$tag"
+)
+coord=$(image_for coordinator)
+target=fixture
+case "${1:-}" in
+    services|juice-shop) target=services ;;
+    report) target=report ;;
+    tools) target=toolrepo; if [[ ${2:-} == build ]]; then target=toolbuild; fi ;;
+    memory) target=coordinator ;;
+esac
+audit_dir=${GYM_AUDIT_DIR:-"$root/.gym-audit"}
+database=${GYM_MEMORY_DB:-"$root/.gym-memory/memory.sqlite3"}
+mkdir -p "$audit_dir" "$(dirname "$database")"
+audit_dir=$(cd "$audit_dir" && pwd)
+db_dir=$(cd "$(dirname "$database")" && pwd)
+database="$db_dir/$(basename "$database")"
+journal=$(mktemp "$audit_dir/run-XXXXXXXX")
+mv "$journal" "$journal.jsonl"
+journal="$journal.jsonl"
+echo "Audit journal: $journal" >&2
+user="$(id -u):$(id -g)"
+control() {
+    phase=$1; shift
+    docker run --rm -i --network none --read-only --cap-drop ALL --user "$user" \
+        --tmpfs /tmp:rw,nosuid,mode=1777 -e HOME=/tmp -e GYM_SNAPSHOT -e GYM_MEMORY_DB="/state/$(basename "$database")" \
+        -v "$db_dir:/state" -v "$audit_dir:/journal" "$coord" python /app/scripts/session.py "$phase" "/journal/$(basename "$journal")" "$@"
+}
+GYM_RECALL=$(control start "$@")
+export GYM_RECALL
+
+tool_mount=()
+repository() {
+    local action=$1 engine=$2 network=bridge tool_root arch tool_cache host_names=""
+    shift 2
+    tool_root=${GYM_TOOL_DIR:-"$root/.gym-tools"}
+    mkdir -p "$tool_root" || return 2
+    tool_root=$(cd "$tool_root" && pwd) || return 2
+    arch=$(docker version --format '{{.Server.Arch}}') || return 2
+    echo "Tool repository: $tool_root/linux-$arch/bin" >&2
+    local options=()
+    if [[ $action == build ]]; then
+        tool_cache="$tool_root/.build-cache/$arch"
+        mkdir -p "$tool_cache/tmp" || return 2
+        options+=(-v "$tool_cache:/cache" -e TMPDIR=/cache/tmp -e GOCACHE=/cache/go-build -e GOMODCACHE=/cache/modules -e GOFLAGS=-p=4)
+    elif [[ $action == status ]]; then
+        network=none
+        # PATH presence is advisory; e.g. Python also distributes a command named httpx.
+        for name in subfinder cloudlist naabu katana chaos uncover asnmap alterx shuffledns httpx dnsx tlsx nuclei interactsh-client vulnx notify pdtm mapcidr cdncheck aix proxify simplehttpserver; do
+            if command -v "$name" >/dev/null; then host_names="$host_names $name"; fi
+        done
+        options+=(-e "GYM_HOST_COMMANDS=$host_names")
+    fi
+    docker run --rm --cap-drop ALL --network "$network" --user "$user" -e HOME=/tmp \
+        -v "$tool_root:/repo" ${options[@]+"${options[@]}"} "$engine" \
+        python /catalog/repository.py "$action" "$@" || return $?
+    if [[ $action == ensure ]]; then
+        tool_mount=(-v "$tool_root/linux-$arch:/repository:ro" -e GYM_TOOL_BIN=/repository/bin)
+    fi
+}
+
+storefront_worker() (
+    local app cidfile status
+    app=bkimminich/juice-shop@sha256:4ad6595d7d2163136f8e54aaf6a38dea37aa1d470f46cd4da1160e659f6ccccd
+    cidfile=$(mktemp -d) || return 2
+    # Invoked by the EXIT trap, including on interrupts.
+    # shellcheck disable=SC2329
+    cleanup() {
+        if [ -s "$cidfile/app" ]; then
+            docker rm -f "$(cat "$cidfile/app")" >/dev/null || return 2
+            echo '{"gym_audit":1,"reviewer":"execution auditor","action":"remove Juice Shop","status":"pass"}' >&2
+        fi
+        rm -rf "$cidfile"
+    }
+    trap 'status=$?; cleanup || status=2; exit "$status"' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    echo '{"gym_audit":1,"reviewer":"execution auditor","action":"start Juice Shop","status":"start"}' >&2
+    docker run -d --cidfile "$cidfile/app" --network none --cap-drop ALL \
+        --security-opt no-new-privileges "$app" >/dev/null || return 2
+    printf '{"gym_audit":1,"reviewer":"execution auditor","action":"start Juice Shop","status":"pass","detail":{"image":"%s"}}\n' "$app" >&2
+    docker run --rm -i --network "container:$(cat "$cidfile/app")" --read-only --cap-drop ALL \
+        --user 65534:65534 --tmpfs /tmp:rw,nosuid,mode=1777,size=128m -e HOME=/tmp -e GYM_RECALL \
+        "${tool_mount[@]}" "$image" python /suite.py "$1" "$2" juice-shop
+)
+
+worker() {
+    case "${1:-}" in
+        tools)
+            shift
+            if [[ $# == 0 ]]; then set -- status; fi
+            repository "$1" "$image" "${@:2}"
+            return ;;
+        services|juice-shop)
+            scenario=$1; shift
+            seed=${1:-42}; mode=${2:-check}
+            case "$mode:$#" in
+                check:0|check:1|check:2|request:2) ;;
+                grade:3) exec < "$3" ;;
+                *) echo "usage: ./gym $scenario [SEED [check|request|grade RESPONSE.json]]" >&2; return 2 ;;
+            esac
+            local manager
+            manager=$(image_for toolrepo) || return 2
+            if [ "$scenario" = juice-shop ]; then
+                repository ensure "$manager" httpx || return $?
+                storefront_worker "$seed" "$mode"; return
+            fi
+            repository ensure "$manager" simplehttpserver httpx tlsx notify || return $?
+            set -- python /suite.py "$seed" "$mode"
+            ;;
+        memory|report)
+            name=$1; shift
+            local mounts=() forwarded=() input=0 next="" path parent
+            for arg in "$@"; do
+                case "$next" in
+                    output)
+                        parent=$(dirname "$arg")
+                        mkdir -p "$parent" || return 2
+                        parent=$(cd "$parent" && pwd)
+                        mounts+=(-v "$parent:$parent")
+                        forwarded+=("$parent/$(basename "$arg")")
+                        next=""
+                        continue ;;
+                    value) forwarded+=("$arg"); next=""; continue ;;
+                esac
+                case "$arg" in
+                    --out) next=output ;;
+                    --tool|--seed) next=value ;;
+                    *)
+                        if [[ -f "$arg" && ( "$name" = report || "${1:-}" = import ) ]]; then
+                            path=$(cd "$(dirname "$arg")" && pwd)/$(basename "$arg")
+                            input=$((input+1))
+                            mounts+=(-v "$path:/inputs/$input/$(basename "$arg"):ro")
+                            forwarded+=("/inputs/$input/$(basename "$arg")")
+                            continue
+                        fi ;;
+                esac
+                forwarded+=("$arg")
+            done
+            docker run --rm --network none --read-only --cap-drop ALL --user "$user" \
+                --tmpfs /tmp:rw,nosuid,mode=1777 -e HOME=/tmp -v "$db_dir:/state" \
+                -e GYM_MEMORY_DB="/state/$(basename "$database")" ${mounts[@]+"${mounts[@]}"} \
+                "$image" python "/app/scripts/$name.py" ${forwarded[@]+"${forwarded[@]}"}
+            return
+            ;;
+        specialist)
+            if [ "${3:-}" = grade ] && [ "$#" = 5 ]; then
+                exec < "$5"
+                set -- "$1" "$2" "$3" "$4" /dev/stdin
+            fi
+            set -- /grader "$@" ;;
+        team) set -- /grader "$@" ;;
+        grade)
+            if [ "$#" = 3 ]; then exec < "$3"; set -- grade "$2" /dev/stdin; fi
+            set -- /grader "$@" ;;
+        request|replay) set -- /grader "$@" ;;
+        *) set -- /grader replay "${1:-42}" ;;
+    esac
+    docker run --rm -i --network none --read-only --cap-drop ALL --user 65534:65534 \
+        --tmpfs /tmp:rw,nosuid,mode=1777,size=128m -e HOME=/tmp -e GYM_RECALL ${tool_mount[@]+"${tool_mount[@]}"} "$image" "$@"
+}
+
+# Keep stdout suitable for redirection. Stream worker events to the durable journal.
+exec 3>&1
+(
+    status=0
+    if image=$(image_for "$target"); then
+        echo '{"gym_audit":1,"reviewer":"execution auditor","action":"resolve runtime image","status":"pass","detail":{"image":"'"$image"'"}}' >&2
+        echo '{"gym_audit":1,"reviewer":"execution auditor","action":"run isolated worker","status":"start"}' >&2
+        worker "$@" >&3 || status=$?
+        printf '{"gym_audit":1,"reviewer":"execution auditor","action":"run isolated worker","status":"finished","detail":{"exit_code":%s}}\n' "$status" >&2
+    else
+        status=2
+    fi
+    printf '{"gym_worker_exit":%s}\n' "$status" >&2
+) 2>&1 | control finish "$@"

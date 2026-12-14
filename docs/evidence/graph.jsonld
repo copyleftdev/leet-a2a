@@ -1,0 +1,310 @@
+{
+  "@context": {
+    "@vocab": "urn:leet-mesh:ontology:1:",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "label": "rdfs:label",
+    "record": {
+      "@type": "@json"
+    },
+    "arguments": {
+      "@container": "@list"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "urn:leet-mesh:ontology:1:Run",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "One gym invocation, identified by its journal content digest."
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:Specialist",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "A tool specialist credited on an evidence record."
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:Tool",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "The ProjectDiscovery tool associated with an observation."
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:Service",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "A configured service instance or listener in one isolated run."
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:Observation",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "One normalized record from a running service or an authored fixture."
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:Review",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "A recorded oracle check or comparison with a reference answer."
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:Reviewer",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "The role responsible for a recorded review."
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:inRun",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "urn:leet-mesh:ontology:1:Observation"
+      },
+      "rdfs:range": {
+        "@id": "urn:leet-mesh:ontology:1:Run"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:contributedBy",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "urn:leet-mesh:ontology:1:Observation"
+      },
+      "rdfs:range": {
+        "@id": "urn:leet-mesh:ontology:1:Specialist"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:usesTool",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "urn:leet-mesh:ontology:1:Specialist"
+      },
+      "rdfs:range": {
+        "@id": "urn:leet-mesh:ontology:1:Tool"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:observedService",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "urn:leet-mesh:ontology:1:Observation"
+      },
+      "rdfs:range": {
+        "@id": "urn:leet-mesh:ontology:1:Service"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:reviews",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "urn:leet-mesh:ontology:1:Review"
+      },
+      "rdfs:range": {
+        "@id": "urn:leet-mesh:ontology:1:Observation"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:ontology:1:reviewedBy",
+      "@type": "rdf:Property",
+      "rdfs:domain": {
+        "@id": "urn:leet-mesh:ontology:1:Review"
+      },
+      "rdfs:range": {
+        "@id": "urn:leet-mesh:ontology:1:Reviewer"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_0",
+      "@type": "Observation",
+      "label": "httpx_42_0",
+      "sequence": 31,
+      "inRun": {
+        "@id": "urn:leet-mesh:data:run:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c"
+      },
+      "contributedBy": {
+        "@id": "urn:leet-mesh:data:specialist:httpx"
+      },
+      "origin": "service",
+      "record": {
+        "media_type": "text/html",
+        "path": "/",
+        "status": 200,
+        "title": "OWASP Juice Shop"
+      },
+      "question": "As the HTTP service evidence analyst, answer from the observed fields in httpx_42_0. Is this response the HTML storefront?",
+      "reference": "yes",
+      "observedService": {
+        "@id": "urn:leet-mesh:data:service:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:OWASP%20Juice%20Shop"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_1",
+      "@type": "Observation",
+      "label": "httpx_42_1",
+      "sequence": 33,
+      "inRun": {
+        "@id": "urn:leet-mesh:data:run:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c"
+      },
+      "contributedBy": {
+        "@id": "urn:leet-mesh:data:specialist:httpx"
+      },
+      "origin": "service",
+      "record": {
+        "media_type": "application/json",
+        "path": "/assets/i18n/en.json",
+        "status": 200,
+        "title": ""
+      },
+      "question": "As the HTTP service evidence analyst, answer from the observed fields in httpx_42_1. Is this response the HTML storefront?",
+      "reference": "no",
+      "observedService": {
+        "@id": "urn:leet-mesh:data:service:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:OWASP%20Juice%20Shop"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_2",
+      "@type": "Observation",
+      "label": "httpx_42_2",
+      "sequence": 35,
+      "inRun": {
+        "@id": "urn:leet-mesh:data:run:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c"
+      },
+      "contributedBy": {
+        "@id": "urn:leet-mesh:data:specialist:httpx"
+      },
+      "origin": "service",
+      "record": {
+        "media_type": "image/x-icon",
+        "path": "/assets/public/favicon_js.ico",
+        "status": 200,
+        "title": ""
+      },
+      "question": "As the HTTP service evidence analyst, answer from the observed fields in httpx_42_2. Is this response the HTML storefront?",
+      "reference": "no",
+      "observedService": {
+        "@id": "urn:leet-mesh:data:service:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:OWASP%20Juice%20Shop"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:data:review:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:25",
+      "@type": "Review",
+      "label": "verify observation",
+      "reviews": {
+        "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_0"
+      },
+      "reviewedBy": {
+        "@id": "urn:leet-mesh:data:reviewer:service%20oracle"
+      },
+      "status": "pass",
+      "sequence": 25
+    },
+    {
+      "@id": "urn:leet-mesh:data:review:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:27",
+      "@type": "Review",
+      "label": "verify observation",
+      "reviews": {
+        "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_1"
+      },
+      "reviewedBy": {
+        "@id": "urn:leet-mesh:data:reviewer:service%20oracle"
+      },
+      "status": "pass",
+      "sequence": 27
+    },
+    {
+      "@id": "urn:leet-mesh:data:review:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:29",
+      "@type": "Review",
+      "label": "verify observation",
+      "reviews": {
+        "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_2"
+      },
+      "reviewedBy": {
+        "@id": "urn:leet-mesh:data:reviewer:service%20oracle"
+      },
+      "status": "pass",
+      "sequence": 29
+    },
+    {
+      "@id": "urn:leet-mesh:data:review:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:41",
+      "@type": "Review",
+      "label": "compare reference answer",
+      "reviews": {
+        "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_0"
+      },
+      "reviewedBy": {
+        "@id": "urn:leet-mesh:data:reviewer:grading%20auditor"
+      },
+      "status": "pass",
+      "sequence": 41,
+      "expected": "yes",
+      "received": "yes"
+    },
+    {
+      "@id": "urn:leet-mesh:data:review:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:42",
+      "@type": "Review",
+      "label": "compare reference answer",
+      "reviews": {
+        "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_1"
+      },
+      "reviewedBy": {
+        "@id": "urn:leet-mesh:data:reviewer:grading%20auditor"
+      },
+      "status": "pass",
+      "sequence": 42,
+      "expected": "no",
+      "received": "no"
+    },
+    {
+      "@id": "urn:leet-mesh:data:review:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:43",
+      "@type": "Review",
+      "label": "compare reference answer",
+      "reviews": {
+        "@id": "urn:leet-mesh:data:observation:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:httpx_42_2"
+      },
+      "reviewedBy": {
+        "@id": "urn:leet-mesh:data:reviewer:grading%20auditor"
+      },
+      "status": "pass",
+      "sequence": 43,
+      "expected": "no",
+      "received": "no"
+    },
+    {
+      "@id": "urn:leet-mesh:data:reviewer:grading%20auditor",
+      "@type": "Reviewer",
+      "label": "R3DP3N"
+    },
+    {
+      "@id": "urn:leet-mesh:data:reviewer:service%20oracle",
+      "@type": "Reviewer",
+      "label": "PLUMB0B"
+    },
+    {
+      "@id": "urn:leet-mesh:data:run:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c",
+      "@type": "Run",
+      "label": "run-O2YF8lti.jsonl",
+      "digest": "2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c",
+      "status": "pass",
+      "arguments": [
+        "juice-shop",
+        "42"
+      ],
+      "serviceImage": "bkimminich/juice-shop@sha256:4ad6595d7d2163136f8e54aaf6a38dea37aa1d470f46cd4da1160e659f6ccccd",
+      "seed": 42,
+      "mode": "replay"
+    },
+    {
+      "@id": "urn:leet-mesh:data:service:2e8fbdfad8f366edea1af4abd97fefc6f6f335a48b364ea39c1dd5a8da3b187c:OWASP%20Juice%20Shop",
+      "@type": "Service",
+      "label": "OWASP Juice Shop",
+      "image": "bkimminich/juice-shop@sha256:4ad6595d7d2163136f8e54aaf6a38dea37aa1d470f46cd4da1160e659f6ccccd"
+    },
+    {
+      "@id": "urn:leet-mesh:data:specialist:httpx",
+      "@type": "Specialist",
+      "label": "H0PSC0TCH",
+      "usesTool": {
+        "@id": "urn:leet-mesh:data:tool:httpx"
+      }
+    },
+    {
+      "@id": "urn:leet-mesh:data:tool:httpx",
+      "@type": "Tool",
+      "label": "httpx"
+    }
+  ]
+}

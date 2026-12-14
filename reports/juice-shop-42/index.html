@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>L33T MESH evidence report</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:64rem;margin:auto;padding:2rem;color:#19292d}svg{max-width:100%;height:auto}details{border-top:1px solid #bbcaca;padding:.55rem}summary{cursor:pointer}pre{white-space:pre-wrap}a{color:#17615f}</style>
+<h1>L33T MESH evidence report</h1><p>1 contributing specialists · 3 service observations</p>
+<p>1 runs (1 pass). Edge labels count observations. Select a specialist to inspect its records.</p>
+<h2>Observed service behavior</h2><ul><li><strong>OWASP Juice Shop</strong> · / returned HTTP 200 (text/html) · OWASP Juice Shop</li><li><strong>OWASP Juice Shop</strong> · /assets/i18n/en.json returned HTTP 200 (application/json)</li><li><strong>OWASP Juice Shop</strong> · /assets/public/favicon_js.ico returned HTTP 200 (image/x-icon)</li></ul><p>Replay grades use fixture answers. The service oracle independently checks the collected service evidence.</p><a href="graph.jsonld">Knowledge graph and ontology (JSON-LD)</a><figure><svg width="390pt" height="44pt"
+ viewBox="0.00 0.00 390.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<g id="a_node1"><a xlink:href="#s0" xlink:title="H0PSC0TCH \u00b7 httpx">
+<path fill="none" stroke="black" d="M179,-36C179,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 179,0 179,0 185,0 191,-6 191,-12 191,-12 191,-24 191,-24 191,-30 185,-36 179,-36"/>
+<text text-anchor="middle" x="95.5" y="-14.3" font-family="Helvetica,sans-Serif" font-size="14.00">H0PSC0TCH u00b7 httpx</text>
+</a>
+</g>
+</g>
+<!-- OWASP Juice Shop -->
+<g id="node2" class="node">
+<title>OWASP Juice Shop</title>
+<path fill="none" stroke="black" d="M370,-36C370,-36 249,-36 249,-36 243,-36 237,-30 237,-24 237,-24 237,-12 237,-12 237,-6 243,0 249,0 249,0 370,0 370,0 376,0 382,-6 382,-12 382,-12 382,-24 382,-24 382,-30 376,-36 370,-36"/>
+<text text-anchor="middle" x="309.5" y="-14.3" font-family="Helvetica,sans-Serif" font-size="14.00">OWASP Juice Shop</text>
+</g>
+<!-- s0&#45;&gt;OWASP Juice Shop -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;OWASP Juice Shop</title>
+<path fill="none" stroke="black" d="M191.03,-18C202.9,-18 214.97,-18 226.62,-18"/>
+<polygon fill="black" stroke="black" points="226.74,-21.5 236.74,-18 226.74,-14.5 226.74,-21.5"/>
+<text text-anchor="middle" x="214" y="-21.8" font-family="Times,serif" font-size="14.00">3</text>
+</g>
+</g>
+</svg>
+</figure>
+<section id="s0"><h2>H0PSC0TCH · httpx</h2><details><summary>httpx_42_0 · service</summary><p>As the HTTP service evidence analyst, answer from the observed fields in httpx_42_0. Is this response the HTML storefront?</p><pre>{
+  &quot;media_type&quot;: &quot;text/html&quot;,
+  &quot;path&quot;: &quot;/&quot;,
+  &quot;status&quot;: 200,
+  &quot;title&quot;: &quot;OWASP Juice Shop&quot;
+}</pre><p>Reference answer <b>yes</b></p><p>run-O2YF8lti.jsonl · event 31 · run pass</p><p>PLUMB0B · verify observation · pass · event 25</p><p>R3DP3N · compare reference answer · pass · received yes · event 41</p></details><details><summary>httpx_42_1 · service</summary><p>As the HTTP service evidence analyst, answer from the observed fields in httpx_42_1. Is this response the HTML storefront?</p><pre>{
+  &quot;media_type&quot;: &quot;application/json&quot;,
+  &quot;path&quot;: &quot;/assets/i18n/en.json&quot;,
+  &quot;status&quot;: 200,
+  &quot;title&quot;: &quot;&quot;
+}</pre><p>Reference answer <b>no</b></p><p>run-O2YF8lti.jsonl · event 33 · run pass</p><p>PLUMB0B · verify observation · pass · event 27</p><p>R3DP3N · compare reference answer · pass · received no · event 42</p></details><details><summary>httpx_42_2 · service</summary><p>As the HTTP service evidence analyst, answer from the observed fields in httpx_42_2. Is this response the HTML storefront?</p><pre>{
+  &quot;media_type&quot;: &quot;image/x-icon&quot;,
+  &quot;path&quot;: &quot;/assets/public/favicon_js.ico&quot;,
+  &quot;status&quot;: 200,
+  &quot;title&quot;: &quot;&quot;
+}</pre><p>Reference answer <b>no</b></p><p>run-O2YF8lti.jsonl · event 35 · run pass</p><p>PLUMB0B · verify observation · pass · event 29</p><p>R3DP3N · compare reference answer · pass · received no · event 43</p></details></section></html>
