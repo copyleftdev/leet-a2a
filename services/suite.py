@@ -121,7 +121,7 @@ def tls_cases(folder, seed):
                     "-keyout", str(key), "-out", str(cert), "-days", "1"],
                    check=True, capture_output=True)
     for version, expected in [(ssl.TLSVersion.TLSv1_2, "tls12"), (ssl.TLSVersion.TLSv1_3, "tls13")]:
-        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
         ctx.minimum_version = ctx.maximum_version = version
         ctx.load_cert_chain(cert, key)
         with serve(http.server.BaseHTTPRequestHandler, ctx) as port:
