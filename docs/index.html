@@ -80,7 +80,7 @@
 <dl>
 <div><dt>ProjectDiscovery</dt><dd>The default team pairs 22 specialist roles with ProjectDiscovery tools. Subfinder reports which sources saw a hostname. httpx records how a service responded. Each observation keeps its source so a reviewer can trace a claim back to the tool. <a href="https://github.com/projectdiscovery">Explore the tools ↗</a></dd></div>
 <div><dt>hoa-rs</dt><dd>This Rust library handles the in-process agent-to-agent (A2A) handoffs. The mesh uses it to package evidence and check the structure of Jev requests and responses as they pass between roles. <a href="https://github.com/copyleftdev/hoa-rs">Read the library ↗</a></dd></div>
-<div><dt>Jev</dt><dd>Each specialist poses a question about a record and supplies a rubric. You can send that request through your Jev client, then return the response to the mesh for grading against a reference answer.</dd></div>
+<div><dt>Jev</dt><dd>Jev, built by TypeSafe AI, gives specialists a way to judge evidence. The mesh exports a question, its records and a rubric for your Jev client. Jev returns a typed answer with probabilities. The gym can grade that answer against a known case. The fixture scores shown here use local reference answers. <a href="https://exa.ai/blog/exa-decisions">See how Exa uses Jev ↗</a></dd></div>
 <div><dt>Your own tools</dt><dd>Build the team around the question you need answered. For an internal asset inventory, for example, a specialist could check which team owns a service. To integrate it, define the role and its review criteria, connect a collector for the inventory output, and add a gym case with a known owner.</dd></div>
 </dl>
 </section>
