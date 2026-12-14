@@ -95,9 +95,11 @@ def publish(name, spec, method):
             (Path(staging)/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
             # Publish the new generation only once both the executable and receipt exist.
             generation = Path(tempfile.mkdtemp(prefix=name+"-",dir=objects))
-            os.chmod(generation,0o755)
             for item in Path(staging).iterdir():
                 item.rename(generation/item.name)
+            # Workers follow the published path to the binary and its receipt.
+            # Only the owner needs to list or change this directory.
+            generation.chmod(0o711)
             link = Path(staging)/"link"
             link.symlink_to(Path("..")/"objects"/generation.name/binary.name)
             link.replace(links/binary.name)

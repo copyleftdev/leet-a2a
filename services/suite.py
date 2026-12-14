@@ -120,9 +120,13 @@ def tls_cases(folder, seed):
                     "ec_paramgen_curve:P-256", "-nodes", "-subj", f"/CN={cn}",
                     "-keyout", str(key), "-out", str(cert), "-days", "1"],
                    check=True, capture_output=True)
-    for version, expected in [(ssl.TLSVersion.TLSv1_2, "tls12"), (ssl.TLSVersion.TLSv1_3, "tls13")]:
-        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        ctx.minimum_version = ctx.maximum_version = version
+    for expected in ("tls12", "tls13"):
+        ctx = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+        if expected == "tls12":
+            ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        else:
+            ctx.minimum_version = ssl.TLSVersion.TLSv1_3
+        ctx.maximum_version = ctx.minimum_version
         ctx.load_cert_chain(cert, key)
         with serve(http.server.BaseHTTPRequestHandler, ctx) as port:
             row = json.loads(tool("tlsx", "-u", "127.0.0.1", "-p", str(port), "-sm",
