@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/site.css"><script defer src="assets/run.js"></script><script defer src="assets/site.js"></script><script defer src="assets/matrix.js"></script>
 </head><body>
 <a class="skip" href="#matrix">Skip to tool activity</a>
-<header class="mast"><a class="brand" href="#top" aria-label="L33T MESH">L33T MESH</a><nav aria-label="Main navigation"><a href="#replay">Recorded outcomes</a><a href="#crew">Crew</a><a class="navrun" href="#genesis">Test the mesh <span>↗</span></a></nav></header>
+<header class="mast"><a class="brand" href="#top" aria-label="L33T MESH">L33T MESH</a><nav aria-label="Main navigation"><a href="#replay">Recorded outcomes</a><a href="#crew">Crew</a><a href="#use">Use</a><a class="navrun" href="#genesis">Test the mesh <span>↗</span></a></nav></header>
 <main id="top">
 <section id="matrix" aria-label="Journey through the mesh">
 <div class="atlas-stage">
@@ -75,6 +75,15 @@
 <div class="dossier"><label for="member">Select a crew member</label><select id="member"><option>H0PSC0TCH / httpx</option></select><blockquote id="voice" aria-live="polite">“First response first. Then we can talk about the redirect.”</blockquote></div></div></section>
 <section id="genesis" class="genesis"><div><h2>Test the mesh.</h2><p>The gym tests the orchestration against known outcomes. With Docker running Linux containers, run Genesis from Bash in the project folder to test the HTTP specialist against a private Juice Shop instance and open its evidence report.</p></div>
 <div><div class="cmd"><code>bash gym genesis</code><button id="copy" type="button">Copy</button></div><a id="guide" class="textlink" href="setup.html">Start from zero ↗</a></div></section>
+<section id="use" class="foundation" aria-labelledby="use-title">
+<h2 id="use-title">What is it for?</h2>
+<p><time datetime="2026-12-16">Updated 16 December 2026</time></p>
+<dl>
+<div><dt>Use it for</dt><dd>Recon on assets you are authorized to test, such as the in-scope assets of a bug bounty program on HackerOne or a similar platform, or your own systems. It records which hosts respond, how they respond and what TLS they present. Each observation keeps its tool record and a timestamp, so a report can cite what you probed.</dd></div>
+<div><dt>Do not use it for</dt><dd>Any target outside a program’s published scope, or without the owner’s permission. It does not exploit anything or prove impact. A tool match is a lead for you to verify, not a finding to submit. It does not replace reading the program policy for rate limits and banned techniques. It is not affiliated with HackerOne or any program.</dd></div>
+<div><dt>How it stays in scope</dt><dd>You paste the program’s in-scope and out-of-scope rules into a scope file. Before any probe, every target must match an in-scope rule and no out-of-scope rule, and a hostname that resolves to a private or excluded address is refused. The default pass runs httpx and tlsx at a low rate, with port scanning off. It checks your file, not the program’s page, so copy the rules exactly.</dd></div>
+</dl>
+</section>
 <section class="foundation" aria-labelledby="foundation-title">
 <h2 id="foundation-title">What powers the mesh?</h2>
 <dl>

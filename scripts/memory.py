@@ -115,7 +115,7 @@ def freeze(db, scope, seed, requested=None):
 
 
 def evaluation(args):
-    if args and args[0] in ("report","memory","team","tools"):
+    if args and args[0] in ("report","memory","team","tools","recon"):
         return None
     if args[:1] in (["services"], ["juice-shop"]):
         return args[0], args[1] if len(args)>1 else "42"

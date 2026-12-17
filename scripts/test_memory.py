@@ -45,6 +45,10 @@ class MemoryTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     memory.freeze(db,"httpx","1",current["id"])
 
+    def test_recon_pass_is_not_an_evaluation(self):
+        self.assertIsNone(memory.evaluation(["recon", "scope.json"]))
+        self.assertEqual(memory.evaluation(["services", "9"]), ("services", "9"))
+
 
 if __name__ == "__main__":
     unittest.main()

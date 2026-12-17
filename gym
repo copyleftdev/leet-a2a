@@ -12,6 +12,7 @@ L33T MESH
   ./gym tools build httpx           Build one command from pinned source
   ./gym 42                          Replay a seeded fixture
   ./gym specialist SP00L replay 42   Run one specialist
+  ./gym recon SCOPE.json            Scope-checked recon pass (httpx, tlsx; naabu if the scope asks)
   ./gym services 42                 Start the local services and exercise four tools
   ./gym juice-shop 42                Exercise a private OWASP Juice Shop storefront
   ./gym memory lessons              Inspect reviewed lessons
@@ -78,6 +79,7 @@ image_for() (
     target=$1
     set -- Dockerfile Dockerfile.dockerignore mesh.json scripts/*.py
     case "$target" in fixture|services) set -- "$@" Cargo.toml Cargo.lock src/*.rs ;; esac
+    case "$target" in recon) set -- "$@" services/suite.py services/recon.py ;; esac
     case "$target" in services) set -- "$@" services/suite.py ;; toolrepo|toolbuild) set -- "$@" provisioning/* ;; esac
     if command -v sha256sum >/dev/null 2>&1; then
         key=$(sha256sum "$@" | sha256sum | cut -c1-20)
@@ -95,6 +97,7 @@ coord=$(image_for coordinator)
 target=fixture
 case "${1:-}" in
     services|juice-shop) target=services ;;
+    recon) target=recon ;;
     report) target=report ;;
     tools) target=toolrepo; if [[ ${2:-} == build ]]; then target=toolbuild; fi ;;
     memory) target=coordinator ;;
@@ -180,6 +183,16 @@ worker() {
             shift
             if [[ $# == 0 ]]; then set -- status; fi
             repository "$1" "$image" "${@:2}"
+            return ;;
+        recon)
+            if [[ $# != 2 || ! -f $2 ]]; then echo "usage: ./gym recon SCOPE.json" >&2; return 2; fi
+            local scope_file
+            scope_file=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
+            repository ensure "$(image_for toolrepo)" naabu httpx tlsx || return $?  # scope is validated inside the container before any probe
+            # Default bridge network reaches the LAN and internet through NAT. No capabilities, so naabu uses connect scans.
+            docker run --rm --cap-drop ALL --security-opt no-new-privileges --read-only --user 65534:65534 \
+                --tmpfs /tmp:rw,nosuid,mode=1777,size=64m -e HOME=/tmp "${tool_mount[@]}" \
+                -v "$scope_file:/scope.json:ro" "$image" python /recon.py
             return ;;
         services|juice-shop)
             scenario=$1; shift

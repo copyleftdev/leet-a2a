@@ -28,3 +28,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends git gcc libc6-d
 
 FROM fixture AS services
 COPY services/suite.py /suite.py
+
+FROM coordinator AS recon
+COPY services/suite.py services/recon.py /
