@@ -1,0 +1,9 @@
+{
+  "program": "example-program",
+  "authorized": true,
+  "in_scope": ["*.example.com", "203.0.113.0/28"],
+  "out_of_scope": ["admin.example.com"],
+  "targets": ["app.example.com", "203.0.113.5"],
+  "rate": 5,
+  "headers": {"X-Bug-Bounty": "your-handle"}
+}
